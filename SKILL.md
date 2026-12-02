@@ -1,112 +1,115 @@
 ---
 name: crafting-html-slides
-description: Use when creating, redesigning, or reviewing standalone HTML slide decks or keynote presentations, especially for classroom or conference projectors, when light themes, large scannable typography, refined motion, or escaping generic AI-slop templates (rounded-card grids, purple gradients, washed-out contrast, walls of text) matter.
+description: Use when creating, redesigning, or reviewing standalone HTML slide decks or web presentations where Awwwards-level art direction, bespoke light palettes, creative layout freedom, Emil Kowalski design engineering, fluid motion, or eliminating generic AI-slop templates matter.
 ---
 
-# Crafting Editorial HTML Slides
+# Crafting Awwwards HTML Slides
 
 ## Overview
 
-Build standalone HTML presentations that read like an **Awwwards-grade print editorial and Apple keynote**, engineered for back-row classroom/conference projection on a **warm light paper canvas** — never a Tailwind SaaS dashboard stuffed into rounded boxes.
+Build standalone HTML presentations with **Awwwards-level art direction** and **Emil Kowalski's design-engineering craft**, governed by **one aesthetic constraint**: **100% light palettes**.
 
-**Core principle:** Violating the letter of the editorial, projector, or motion rules is violating their spirit. Every slide is a full-bleed `100vw × 100dvh` composition governed by scale contrast, `1px` hairlines, mathematical WCAG contrast, concise spoken copy, and Emil Kowalski's motion discipline.
+**Core philosophy (Emil Kowalski):**
+- **Taste is trained, not innate.** Look past the obvious template; make intentional visual, typographic, and physical decisions that elevate the talk.
+- **Unseen details compound.** Crisp easing, instant press feedback, interruptible transitions, origin-aware reveals, and zero layout jitter combine into something that feels extraordinary without shouting why.
+- **Beauty is leverage.** Audiences judge ideas through the craft of their delivery.
 
-**REQUIRED SUB-SKILLS:** Read and follow `emil-design-eng`, `animate`, `choreograph`, `apple-design`, and `modern-web-guidance` (for HTML/CSS/JS primitives such as `<dialog>`, `responsive-table`, `toolbar`, `color`, and `motion`).
+**Self-contained:** Everything needed lives inside this skill (`references/` and `scripts/`). Do not depend on external skills being installed.
 
 ## When to Use
 
-- Building a new standalone HTML/CSS/JS presentation deck (single-file or static local folder).
-- Redesigning slides the user says look generic, templated, "AI-made", cluttered, dark, or hard to read on a projector.
-- Embedding live interactive HTML visualizations, canvases, or diagrams into a slide deck.
+- Creating a new standalone HTML/CSS/JS presentation deck or interactive keynote.
+- Redesigning slides that feel generic, templated, rigid, repetitive, dark, cluttered, or "AI-made."
+- Reviewing or polishing existing HTML slide UI, motion, typography, or interactivity.
 
-**When NOT to use:** PowerPoint (`.pptx`), Google Slides, Word/PDF documents (`docx`, `k2f`), or marketing landing pages (`design-taste-frontend`).
-
----
-
-## The Six Positive Contracts
-
-### 1. Bespoke Light Paper Palette & Verified Contrast
-- Set `color-scheme: light` and **invent a fresh, subject-authentic light palette for every deck** — NEVER recycle the same default alabaster/blue palette across unrelated topics!
-- Build every palette from first principles (see `references/palettes-and-typography.md`):
-  1. **Light physical paper ground** (luminance `≥ 0.78`): tint subtly toward the subject's world (warm limestone, cool mineral chalk, pale mist, soft parchment, sunlit bone — avoiding pure glaring `#FFFFFF` and cold `#F4F7FB` Tailwind slate washes).
-  2. **Tinted deep ink** (`≥ 13:1` vs. paper): deep espresso, petrol-charcoal, pine-black, oxblood-charcoal, or graphite — never harsh `#000000` or washed-out gray.
-  3. **1 signature pigment accent + 1 optional counterpoint** drawn from the topic's real materials (e.g., Prussian teal + copper for water; terracotta + olive for urbanism; oxblood + brass for law/economics; cobalt + vermilion for engineering; spruce + ochre for climate).
-- **Hard bans:** ZERO purple/indigo-to-pink gradients and ZERO 4+ color Tailwind rainbows.
-- **Mathematical contrast gate:** primary ink `≥ 12:1`, body `≥ 7:1`, muted kickers/labels `≥ 4.5:1` against their actual surface. Pair color with stroke style, geometry, or explicit labels.
-
-### 2. Projector-First Editorial Typography
-- **Kill the Inter/system-ui monoculture:** pair a purposeful display/editorial voice (e.g., an editorial serif italic `<em class="serif">` on **one** keyword per major headline) with a clean neo-grotesque body and `tabular-nums` monospace for numbers, IDs, and formulas.
-- **Hard projector floors at `1280×720` (16:9):**
-  - Cover `h1`: `clamp(44px, 5.2vw, 78px)`, `line-height: 0.98–1.04`, `letter-spacing: -0.04em`.
-  - Slide `h2`: `clamp(36px, 4.0vw, 58px)`, `line-height: 1.04–1.10`, `letter-spacing: -0.035em`.
-  - Monumental KPIs: `clamp(56px, 6.4vw, 104px)`, `letter-spacing: -0.045em`, `font-variant-numeric: tabular-nums`.
-  - Body prose & list items: `clamp(20px, 1.75vw, 26px)` (**absolute floor `20px`**).
-  - Table cells: `clamp(18px, 1.45vw, 22px)` (**floor `18px`**).
-  - Folio kickers/labels: `clamp(14px, 1.05vw, 16px)` bold uppercase (`+0.06em` tracking).
-- **Never use thin weights (`100–300`)** — they fracture under projector lumens. Check local installed fonts (`fc-list : family`) when building 100% offline `file://` decks. See `references/palettes-and-typography.md`.
-
-### 3. Concise Spoken-Keynote Copy
-- Slides anchor the speaker; they are **not** an article.
-- **Hard slide budgets:** **1 core idea per slide**, **≤ 45–65 prose words** (excluding tables/SVGs), **≤ 3–4 items** in any list, **≤ 12–16 words per point**.
-- Replace multi-sentence paragraphs and corporate AI filler (*"leveraging next-gen paradigms", "robust scalable framework", "synergy"*) with concrete nouns, real numbers, and crisp tension pairs.
-
-### 4. Editorial Architecture (Zero Cardocalypse)
-- Each `.slide` fills the full viewport (`position: absolute; inset: 0;`) with equal horizontal margins (`clamp(40px, 5vw, 80px)`) and bottom clearance (`padding-bottom: clamp(76px, 9.5vh, 96px)`) above the dock — **never** float the slide inside a `border-radius: 24px` box over a gray background.
-- Group content with **whitespace, `1px` hairlines (`rgba(17,17,15,0.12)`), asymmetric splits (`60/40`, `42/58`), and scale contrast** — never wrap every bullet group, metric, or formula in rounded bordered boxes (`rounded-2xl` + `box-shadow` + tinted icon badge + thick `border-left: 5px` accent stripes).
-- **No two consecutive slides share the same layout.** Draw from the 10 bespoke editorial archetypes in `references/layouts-and-motion.md` (Asymmetric Poster Cover, Typographic Tension Split, Monumental Stat + Hairline Ledger, Full-Bleed Gallery Embed Stage, Architectural Blueprint + `clip-path` Tabs, Swiss Hairline Columns, Hero Trio + Ledger Table, Custom Editorial SVG Split, 4-Column Micro-Chart Strip, Closing Poster).
-
-### 5. Awwwards Slide-to-Slide Transitions & Emil/Apple Motion Craft
-- **Intentional, interruptible slide-to-slide transitions (both Keyboard `←`/`→`/`Space` AND Pointer clicks):** a presentation is a storytelling stage, so slides SHOULD transition smoothly and directionally — as long as transitions are **crisp (`200–280ms`), GPU-composited (`transform`, `opacity`, `clip-path`, subtle `blur(2px)`), simultaneous (outgoing + incoming move together), and immediately interruptible** when the presenter taps rapidly!
-- Pick **one** cohesive signature transition family per deck from `references/layouts-and-motion.md`:
-  - **Blur-Bridged Editorial Glide** (Emil's subtle `blur(2px)` cross-glide: fast `170ms` exit, crisp `250ms var(--ease-out)` directional entry ±26px + 1 subtle `55ms` support wave).
-  - **Architectural `clip-path` Curtain Wipe** (`280ms var(--ease-in-out)` directional reveal while outgoing gently recedes to `scale(0.98)`).
-  - **Apple Keynote Depth Push** (outgoing recedes `scale(0.96)` + shifts `∓22px` while incoming glides `±34px → 0` in `260ms var(--ease-out)`).
-  - **View Transitions Morph** (`document.startViewTransition` progressive enhancement for shared headers/folios, falling back cleanly to WAAPI).
-- **Never** stack a `500ms` slide fade ON TOP of a `5×100ms` uniform child stagger (`1000ms` total queue). Keep total arrival under **`320ms`** with at most 2–3 non-uniform beats (`Lead 0ms`, `Support 55ms`).
-- **Purposeful interactive moments (choose 1–3 that serve the talk):**
-  - Emil's **`clip-path` duplicated active-tab morph** for formula/code/scenario switches.
-  - Interactive SVG chart points updating a live readout on hover/focus.
-  - One-shot `stroke-dashoffset` draw on a custom cover schematic.
-  - **Floating translucent Apple dock** (`backdrop-filter: blur(20px) saturate(180%)`, GPU `transform: scaleX()` progress rail, `prefers-reduced-transparency` solid fallback).
-  - Native `<dialog closedby="any">` overview grid (`O` key) entering from `scale(0.96) + opacity: 0` (never `scale(0)`).
-- **Strict CSS hygiene:** ZERO `transition: all`, ZERO `ease-in`, ZERO `width`/`height` transitions, `:active { transform: scale(0.97) }` on buttons, ALL `:hover` motion gated behind `@media (hover: hover) and (pointer: fine)`, gentle `@media (prefers-reduced-motion: reduce)` (`150ms` opacity crossfade, zero travel — never a global `0.01ms !important` nuke), and `@media (forced-colors: active)`.
-- See `references/layouts-and-motion.md` for copy-ready transition engines & CSS patterns.
-
-### 6. Offline Reliability & Mandatory Finish Gate
-- For classroom/conference talks, embed data/SVGs inline with zero external CDN dependencies so opening via `file://` works offline with zero CORS failures.
-- **Before claiming done, run BOTH gates:**
-  1. Static/contrast/anti-slop audit:
-     ```bash
-     python3 /home/caua/.gemini/config/skills/crafting-html-slides/scripts/audit_slides.py <path/to/slides.html>
-     ```
-     Fix every `FAIL` and review every `WARN`.
-  2. Real-browser visual inspection at **`1280×720` (16:9 projector viewport)**: step through EVERY slide and verify **0 console errors**, **0 vertical scrollbars**, **0 dock overlap**, **0 SVG text/line overlaps**, and legible back-row type.
+**When NOT to use:** PowerPoint (`.pptx`), Google Slides, printable documents (`.docx`/PDF), or marketing websites.
 
 ---
 
-## Build Sequence
+## Creative Freedom vs. Non-Negotiable Engineering
 
-1. **Plan the narrative & cast layouts first:** list every slide (`01..N`), its single core idea, its `≤ 60`-word spoken copy, and assign a non-repeating archetype from `references/layouts-and-motion.md`.
-2. **Pick palette & fonts:** choose one palette + domain font pairing from `references/palettes-and-typography.md` (check `fc-list : family` if offline).
-3. **Run `modern-web-guidance`** for any interactive primitive (`dialog`, `responsive-table`, `toolbar`, `motion`, `color`).
-4. **Implement single-file or generator-backed HTML** applying the Emil/Apple motion contract and exact real data (never hardcoded mismatched numbers).
-5. **Run `python3 .../scripts/audit_slides.py`** and inspect every slide at `1280×720` in a real browser; fix every overlap or overflow before delivery.
+Never force every deck into one visual mold (no default beige paper, no mandatory `1px` hairlines, no mandatory italic-serif gimmick, no hardcoded floating pill dock, no fixed list of layout templates).
+
+| 100% Free Creative Territory (Invent Fresh Per Deck) | Non-Negotiable Guardrails (Never Violate) |
+| --- | --- |
+| **Aesthetic World:** photographic editorial, Bauhaus/Swiss color-blocking, daylight spatial glass, architectural monograph, kinetic typography, playful risograph, refined Bento, generative Canvas/WebGL lab, etc. | **100% Light Palettes Only:** `color-scheme: light` on every slide; no dark-mode slides or dark hero bands. Full chromatic freedom across whites, tinted papers, pastels, light color-blocking, subtle daylight gradients, and any hue family (including tasteful editorial violet/lilac/plum). |
+| **Multi-Surface Light Rhythm:** shift light surfaces across slides (gallery white, soft sage, sunlit butter, glacier sky, warm sand, ice lilac, luminous daylight wash) + deep chromatic inks (navy, forest, burgundy, plum, espresso, carbon). | **Verified WCAG Contrast:** primary headline & body `≥ 7:1` (aim `≥ 10:1`), secondary/muted labels `≥ 4.5:1` against their actual surface. Color is never the sole data channel. |
+| **Typography & Assets:** expressive Google Fonts / Fontshare pairings (with graceful system fallbacks), photography, bespoke SVGs, HTML5 Canvas/WebGL, optional lightweight web libs (go strict zero-network `file://` offline only if the user explicitly asks). | **Viewport & Readability:** full-bleed `100vw × 100dvh` stage, **zero vertical scrollbar** inside slides, crisp scannable hierarchy (`≥ 18px` body at `1280×720`; `≥ 20px` when targeting large classroom/conference projectors), concise spoken-keynote copy, no two consecutive slides with identical layouts. |
+| **Navigation Chrome & Motion Signature:** design navigation UI and slide-to-slide transition choreography unique to the deck's world (View Transitions, `clip-path` curtains, blur-bridged glides, 3D depth pushes, choreographed beats). | **Complete Emil Design Engineering:** interruptible compositor-only motion, custom strong easing curves, zero `transition: all` / `ease-in` / `scale(0)`, `:active { scale(0.97) }`, momentum swipes, touch-safe hover gating, thoughtful `prefers-reduced-motion`, and zero console/syntax errors. |
 
 ---
 
-## Quick Reference: Slop vs. Editorial
+## Build Workflow
 
-| Dimension | AI Slop (Forbidden) | Awwwards Editorial (Required) |
+Follow these five steps in order. Read the referenced guides before authoring.
+
+### 1. Author the Art Direction Brief (Required Before Coding)
+Read `references/art-direction-and-light-color.md` and commit to a brief derived strictly from this subject's physical, cultural, or emotional world before writing CSS/HTML:
+1. **Aesthetic World** — the studio, editorial, or material reference driving this deck.
+2. **Light Chromatic World** — primary light surface hue family, 1–2 secondary light surfaces for narrative rhythm, deep ink family, and pigment accents (avoid defaulting to beige/charcoal OR ice-white + navy + vermilion unless the topic genuinely belongs to that world).
+3. **Typographic Silhouette** — domain-authentic display + body pairing (use monospace only when numbers/telemetry belong to the subject — never as a default eyebrow habit).
+4. **Composition & Media Grammar** — how space, color-blocking, photography/SVG/Canvas, Bento/glass, or monumental type carry each slide.
+5. **World-Matched Navigation Chrome** — custom minimal controls whose placement and form fit this world (avoid defaulting to a top `3px` progress bar + bottom-right `< 01 / 05 >` box on every deck).
+6. **Motion Signature & 1–2 Subject-Native Interactive Moments** — ONE cohesive slide transition metaphor + 1–2 interactions invented specifically for this topic.
+
+### 2. Shape the Narrative & Slide Rhythm
+Read `references/presentation-craft-and-slop.md`:
+- Assign **1 thesis per slide** with punchy, spoken-keynote copy (concrete nouns and real data; zero corporate AI filler).
+- Vary spatial composition on every consecutive slide so no two adjacent slides share the same layout.
+- Build **1–2 subject-native interactive moments** that genuinely demonstrate the idea (never treat widget patterns as a checklist to stuff tabs + a `< >` comparison slider + a canvas into every deck).
+
+### 3. Apply Emil Kowalski's Design-Engineering System (Complete)
+Read `references/emil-design-engineering.md` in full and apply every applicable rule:
+- **Animation Decision Framework:** Ask *Should it animate?* → *What is its purpose?* → *Which easing?* → *How fast?*
+  - **Slide-deck calibration:** Slide transitions (including `←`/`→`/`Space`) animate deliberately because the audience experiences each slide beat once — keep them **simultaneous**, **instantly interruptible**, **asymmetric** (exit `150–200ms`, enter `220–280ms`, total `≤ 320ms`), and **directionally consistent**. High-frequency utility UI (repeating toolbar tooltips, quick utility toggles) stays instant or ultra-snappy (`< 200ms`).
+- **Custom strong easing curves** (house defaults below — or any stronger curated `cubic-bezier(...)` curve from `easing.dev`/`easings.co`; **NEVER `ease-in`** on UI):
+  ```css
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  ```
+- **Component & Micro-Interaction Craft:**
+  - Pressable controls: `:active:not(:disabled) { transform: scale(0.97); }` (`100–160ms var(--ease-out)`).
+  - **Never animate from `scale(0)`** — start from `scale(0.92–0.96)` + `opacity: 0`.
+  - **Origin-aware popovers/tooltips** (`transform-origin` at trigger; centered modals exempt). Subsequent tooltips in a group open instantly (`transition-duration: 0ms`).
+  - **Blur-bridge seams** with subtle `filter: blur(2px)` (`< 20px`) when crossfading overlapping states.
+  - Use **`@starting-style`** for native mount animations (`<dialog open>`, popovers) and **CSS transitions or interruptible WAAPI** over rigid `@keyframes` for anything triggered rapidly.
+  - Use **springs** (critically damped by default; subtle bounce `0.1–0.3` only on momentum/playful moments) for drag/pointer-driven craft, never on functional data charts being read.
+  - Use **short, non-uniform staggers** (`30–80ms` tapering steps, e.g., `0ms / 45ms / 80ms / 105ms`) that never block user input.
+- **GPU Performance & Accessibility:**
+  - Animate **compositor properties only** (`transform`, `opacity`, `clip-path`, light `filter: blur`). Never transition `width`, `height`, `top`, `left`, `margin`, or `padding`.
+  - **Never mutate a CSS custom property on a parent during drag/pointermove** (recalculates styles for all descendants) — write `element.style.transform` directly on the moving element.
+  - Gate **every** `:hover` animation behind `@media (hover: hover) and (pointer: fine)`.
+  - Implement calm `@media (prefers-reduced-motion: reduce)` (keep gentle `150ms ease` opacity transitions, remove spatial travel/wipes — **never** a global `0.01ms !important` nuke).
+  - Add `@media (prefers-reduced-transparency: reduce)` solid fallbacks if using frosted glass, and clean `:focus-visible` outlines.
+
+### 4. Wire Invisible Presenter Ergonomics
+Build these into every deck cleanly, styled to match the deck's bespoke chrome:
+- Full keyboard navigation: `ArrowRight`/`Space`/`PageDown`, `ArrowLeft`/`PageUp`, `Home`/`End`, `O` (native `<dialog>` overview grid), `Escape`.
+- Emil pointer/touch swipe: `setPointerCapture`, single active `pointerId` (multi-touch safe), commit on threshold OR flick velocity (`Math.abs(deltaX) / elapsed > 0.11`), progressive boundary damping at first/last slide, ignoring drags inside interactive controls.
+- URL hash sync (`#slide-1`..`#slide-N`) via `history.replaceState`.
+- Pause canvas/rAF loops when off-slide or when `document.hidden` is true.
+
+### 5. Mandatory Finish Gate (Static Audit + Real-Browser Verification)
+Before claiming done, run **both** gates:
+1. **Static technical audit** (using this skill's bundled auditor):
+   ```bash
+   python3 <skill-dir>/scripts/audit_slides.py <path/to/slides.html>
+   ```
+   Fix every `FAIL` and inspect every `WARN`.
+2. **Real-browser visual & motion verification (`1280×720`):**
+   Open the deck in a real browser, step through **every slide**, test rapid-fire keyboard navigation + swipe/interactive moments + overview modal, and verify **0 console errors**, **0 vertical scrollbars**, **0 overlapping text/SVG/chrome**, sharp contrast, and smooth interruptible transitions (inspecting at 2–5× slow motion if anything feels off).
+
+---
+
+## Code Review Mode (Required Emil Format)
+
+When reviewing or auditing an existing slide deck or UI snippet, you **MUST** present findings in a single markdown table with `| Before | After | Why |` columns (never separated `Before:` / `After:` lines):
+
+| Before | After | Why |
 | --- | --- | --- |
-| Slide container | Rounded white card floating on gray + orb/grid bg | Full-bleed custom light paper canvas (`100vw × 100dvh`) |
-| Grouping | 3–4 identical `rounded-2xl` bordered cards + icon squares | Whitespace, `1px` hairlines, asymmetric splits |
-| Accent palette | Purple/indigo gradients, Tailwind rainbow, or recycled single template | Bespoke topic-authentic paper + ink + 1–2 pigments (`≥ 4.5:1`) |
-| Body font size | `14px–17px` muted slate gray (`#64748B`/`#94A3B8`) | `≥ 20px` sturdy weight on tinted deep ink (`≥ 10:1`) |
-| Slide header | Pastel pill badge + thick border + `02 / 05` box on all slides | Quiet 1-line folio or full-bleed poster with varied rhythm |
-| Slide transitions | `500ms` fade + `5×100ms` uniform queue blocking rapid keys | Interruptible `< 300ms` directional Glide / `clip-path` Curtain / Depth Push |
-| Progress / tabs | `transition: all`, animating `width` | `transform: scaleX()`, Emil `clip-path` active tab overlay |
-
-See `references/anti-slop-catalog.md` for full diagnostics and code contrasts.
+| `transition: all 300ms ease-in` | `transition: transform 200ms var(--ease-out)` | Explicit GPU property; `ease-in` feels sluggish |
+| `transform: scale(0)` | `transform: scale(0.95); opacity: 0` | Nothing in the real world appears from nothing |
 
 ---
 
@@ -114,17 +117,13 @@ See `references/anti-slop-catalog.md` for full diagnostics and code contrasts.
 
 | Excuse | Reality |
 | --- | --- |
-| "I'll reuse Alabaster + Ultramarine, it worked last time" | Recycling one palette across every topic turns the skill into a new template. Derive a fresh light palette from the subject's own physical world. |
-| "Cards organize complex info more clearly" | Rounded boxes add borders-on-borders noise and shrink usable space. Hairlines + asymmetric grids organize with 2× more legibility. |
-| "16px looks clean on my laptop screen" | At 6 meters on a classroom projector, `16px` blurs into noise. Body floor is `20px`. |
-| "Staggering 5 elements by 100ms each feels cinematic" | A `1000ms` uniform metronome queue feels sluggish and breaks when clicking fast. Use a crisp `< 300ms` interruptible simultaneous slide transition instead. |
-| "I'll add a dark navy summary box for visual pop" | Random dark strips break tonal unity and look like a stitched SaaS template. Create contrast with scale and rules. |
-| "Static audit passed, no need to open in a browser" | Vertical overflow, dock overlap, and SVG label collisions are invisible in code. Always verify at `1280×720`. |
+| "Warm off-white paper + charcoal + hairlines (or ice-white + navy + vermilion) is always safe" | Recycling ANY single house look across unrelated decks defeats Awwwards craft. Derive palette, typography, chrome, and interactions fresh from the topic's own world. |
+| "I'll add one dark slide for drama" | The single aesthetic constraint is 100% light palettes. Build drama with monumental scale, chromatic light surfaces, full-bleed visuals, and negative space. |
+| "Rapid key presses won't happen during a talk" | Presenters skip forward and back constantly. Transitions must cancel and clean up mid-flight cleanly. |
+| "Static audit passed, no need to open the browser" | Vertical overflow, cropped typography, broken fonts, and SVG collisions are invisible in source code. Always visually inspect every slide at `1280×720`. |
 
-### Red Flags — STOP and Redesign
-- `.slide` has `border-radius` or `box-shadow`
-- More than one slide uses a 3-column or 4-column rounded card grid
-- Any purple/indigo gradient, glowing radial orb, or `border-left: 5px solid` stripe
-- Any `transition: all`, `scale(0)`, `ease-in`, or `animation-duration: 0.01ms !important`
-- Any prose slide exceeding ~85 words or body text below `20px`
-- Uninterruptible slide transitions exceeding `350ms` or uniform `5×100ms` child stagger queues
+### Red Flags — STOP and Fix
+- Any dark-mode slide, dark background strip, or generic neon purple-to-pink SaaS gradient
+- Repetitive Tailwind card-soup cloned across consecutive slides or floating-card `.slide` framed over a gray page
+- Any `transition: all`, `ease-in`, `scale(0)`, `width`/`height` transition, ungated `:hover` motion, missing `:active` press feedback, parent CSS-variable drag updates, or `0.01ms !important` reduced-motion nuke
+- Skipping the Art Direction Brief or shipping without auditing and inspecting every slide in a browser

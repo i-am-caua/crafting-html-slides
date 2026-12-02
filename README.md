@@ -1,26 +1,27 @@
 # crafting-html-slides
 
-Skill para criação, redesign e auditoria de apresentações HTML standalone (*editorial-grade*) pensadas para projetores de sala de aula e conferências.
+Skill autocontida para criação, redesign e revisão de apresentações HTML standalone **nível Awwwards**, incorporando integralmente a filosofia de *Design Engineering* do **Emil Kowalski** com **liberdade criativa total** sob uma única restrição estética: **paletas 100% claras**.
 
-## O que esta skill resolve
+## O que esta skill entrega
 
-- **Temas claros com liberdade criativa:** ensina a derivar paletas próprias a partir do tema da apresentação (com 8 pontos de partida de domínios diferentes), exigindo contraste WCAG verificado para projetor.
-- **Tipografia grande e escaneável:** corpo `>= 20px` em `1280×720`, contraste alto, pareamentos tipográficos adequados ao assunto e tópicos enxutos (sem paredões de texto).
-- **Zero *AI slop*:** elimina cartões flutuantes arredondados, gradientes roxos genéricos, caixas dentro de caixas, pílulas excessivas e `transition: all`.
-- **Animações refinadas (Emil Kowalski / Apple motion):** inclui 3 motores WAAPI de transição entre slides (`Blur-Bridged Glide`, `Curtain Wipe` com `clip-path` e `Apple Depth Push`), simultâneos, interruptíveis na hora (teclado e clique) e respeitando `prefers-reduced-motion`.
-- **Auditoria automatizada:** acompanha script Python zero-dependências para checar contraste, tamanho de fonte projetado, densidade textual, sintaxe e sinais de *AI slop*.
+- **Liberdade total de direção de arte (zero molde único):** cada apresentação nasce de um *Art Direction Brief* próprio — podendo explorar editorial fotográfico, color-blocking Bauhaus/suíço, glass tátil diurno, tipografia cinética, Bento refinado, monografia arquitetural ou laboratórios interativos em Canvas/SVG/WebGL, com navegação (*chrome*) desenhada sob medida.
+- **Paletas 100% claras sem convergência para bege/off-white:** liberdade cromática completa em superfícies luminosas (branco galeria, sálvia suave, manteiga, céu glacial, lilás pálido, areia, gradientes diurnos sutis e tintas cromáticas profundas) com contraste WCAG matematicamente verificado — banindo apenas clichês reais de *AI slop* (gradientes neon roxo-rosa genéricos de SaaS, card-soup repetitivo e texto lavado).
+- **Emil Kowalski Design Engineering 100% incorporado (autocontido):** inclui integralmente filosofia de *taste*, detalhes invisíveis compostos, framework de decisão de animação, curvas fortes (`--ease-out`, `--ease-in-out`, `--ease-drawer`), springs, `clip-path` (tabs duplicados, reveals, comparison sliders), *blur bridging*, `@starting-style`, gestos/swipe com momentum (`velocity > 0.11`) e *pointer capture*, regras de performance GPU, acessibilidade (`prefers-reduced-motion`, `@media (hover: hover) and (pointer: fine)`), princípios do Sonner, staggers curtos não-uniformes e formato obrigatório de review em tabela `| Before | After | Why |`.
+- **Ergonomia invisível + momentos interativos nativos da web:** tela cheia `100vw × 100dvh` sem scroll vertical, atalhos de teclado (`←`/`→`/`Espaço`/`Home`/`End`/`O`/`Esc`), swipe tátil com momentum, overview em `<dialog>`, sincronização de hash na URL e 1 a 3 momentos interativos sob medida que elevam a narrativa.
+- **Auditor técnico objetivo (`scripts/audit_slides.py`):** script Python zero-dependências que valida apenas guardrails objetivos (tema claro, contraste WCAG real, higiene técnica completa do Emil e sintaxe JS/JSON) sem punir escolhas criativas válidas.
 
 ## Estrutura
 
 ```text
 crafting-html-slides/
-├── SKILL.md                              # Instruções principais e workflow da skill
+├── SKILL.md                                 # Guia operacional principal (autocontido)
 ├── references/
-│   ├── anti-slop-catalog.md              # Catálogo de anti-padrões e substituições editoriais
-│   ├── palettes-and-typography.md        # Fórmula de paletas, 8 sementes de domínio e tipografia
-│   └── layouts-and-motion.md             # Arquétipos de layout e motores de transição entre slides
+│   ├── art-direction-and-light-color.md     # Direção de arte livre, paletas claras diversas e tipografia Awwwards
+│   ├── emil-design-engineering.md           # Referência completa do Design Engineering de Emil Kowalski
+│   └── presentation-craft-and-slop.md       # Ergonomia, coreografia de slides, interatividade e anti-slop cirúrgico
 └── scripts/
-    └── audit_slides.py                   # Auditor automático de HTML (contraste, fontes, densidade, slop)
+    ├── audit_slides.py                      # Guardião técnico automático (contraste, tema claro, Emil, sintaxe)
+    └── test_audit_slides.py                 # Testes unitários do auditor
 ```
 
 ## Instalação rápida
@@ -31,8 +32,12 @@ Clone diretamente na pasta global de skills do seu agente (exemplo Antigravity):
 git clone https://github.com/i-am-caua/crafting-html-slides.git ~/.gemini/config/skills/crafting-html-slides
 ```
 
-## Auditoria de um deck HTML
+## Auditoria e testes
 
 ```bash
+# Auditar um deck HTML
 python3 scripts/audit_slides.py caminho/para/seus_slides.html
+
+# Rodar os testes unitários do auditor
+python3 -m unittest scripts/test_audit_slides.py -v
 ```
